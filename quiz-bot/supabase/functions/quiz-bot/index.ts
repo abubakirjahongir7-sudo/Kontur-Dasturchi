@@ -10,7 +10,15 @@
 const BOT_TOKEN = Deno.env.get("BOT_TOKEN") ?? "";
 const WEBHOOK_SECRET = Deno.env.get("WEBHOOK_SECRET") ?? "";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// Yangi loyihalarda "sb_secret_..." kalit, eskilarida service_role JWT bo'ladi
+function serviceKey(): string {
+  try {
+    const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+    if (keys.default) return keys.default;
+  } catch (_) { /* e'tiborsiz */ }
+  return Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+}
+const SERVICE_KEY = serviceKey();
 const ADMIN_IDS = (Deno.env.get("ADMIN_IDS") ?? "")
   .split(",").map((s) => s.trim()).filter(Boolean).map(Number);
 
@@ -34,11 +42,9 @@ async function tg(method: string, body: Record<string, unknown>): Promise<Any> {
 async function rpc(fn: string, args: Record<string, unknown>): Promise<Any> {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: SERVICE_KEY,
-      Authorization: `Bearer ${SERVICE_KEY}`,
-    },
+    headers: SERVICE_KEY.startsWith("sb_")
+      ? { "Content-Type": "application/json", apikey: SERVICE_KEY }
+      : { "Content-Type": "application/json", apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
     body: JSON.stringify(args),
   });
   const text = await r.text();
@@ -386,9 +392,46 @@ async function onSettings(cq: Any) {
   });
 }
 
+// Brauzerda funksiya manzilini ochsangiz, nima ishlamayotganini ko'rsatadi (maxfiy narsalarni ko'rsatmaydi)
+async function diagnose(): Promise<Response> {
+  const out: Record<string, unknown> = {
+    BOT_TOKEN: BOT_TOKEN ? "bor" : "YO'Q - Secrets ga BOT_TOKEN qo'shing",
+    WEBHOOK_SECRET: WEBHOOK_SECRET ? "bor" : "YO'Q - Secrets ga WEBHOOK_SECRET qo'shing",
+    baza_kaliti: SERVICE_KEY ? (SERVICE_KEY.startsWith("sb_") ? "sb_secret" : "service_role") : "YO'Q",
+  };
+  try {
+    const chats = await rpc("quiz_active_chats", {});
+    out.baza = `ishlayapti, faol guruhlar: ${chats.length}`;
+    try {
+      await rpc("quiz_get_settings", { p_chat: 0 });
+      out.sozlamalar = "yangi setup.sql o'rnatilgan";
+    } catch (_) {
+      out.sozlamalar = "YO'Q - yangi setup.sql ni SQL Editor da Run qiling";
+    }
+  } catch (e) {
+    out.baza = `XATO: ${String(e).slice(0, 300)}`;
+  }
+  if (BOT_TOKEN) {
+    const me = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getMe`).then((r) => r.json()).catch((e) => ({ ok: false, description: String(e) }));
+    out.bot = me.ok ? `@${me.result.username}` : `XATO: ${me.description} (token noto'g'ri bo'lishi mumkin)`;
+    const wh = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getWebhookInfo`).then((r) => r.json()).catch(() => null);
+    if (wh?.ok) {
+      out.webhook_url = wh.result.url || "YO'Q - setWebhook havolasini oching";
+      out.kutayotgan_xabarlar = wh.result.pending_update_count;
+      if (wh.result.last_error_message) {
+        out.oxirgi_xato = wh.result.last_error_message;
+        out.oxirgi_xato_vaqti = new Date(wh.result.last_error_date * 1000).toISOString();
+      }
+    }
+  }
+  return new Response(JSON.stringify(out, null, 2), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
 // --------------------------------------------------------------------- entry
 export async function handle(req: Request): Promise<Response> {
-  if (req.method !== "POST") return new Response("quiz-bot ishlayapti", { status: 200 });
+  if (req.method !== "POST") return await diagnose();
   if (!WEBHOOK_SECRET || req.headers.get("x-telegram-bot-api-secret-token") !== WEBHOOK_SECRET) {
     return new Response("forbidden", { status: 401 });
   }

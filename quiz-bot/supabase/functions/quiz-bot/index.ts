@@ -102,8 +102,9 @@ async function sendQuestion(chatId: number) {
   if (msg.ok) await rpc("quiz_set_message", { p_post: p.id, p_message: msg.result.message_id });
 }
 
-async function postToAllChats() {
-  const chats: number[] = await rpc("quiz_active_chats", {});
+async function postToDueChats() {
+  // Har 5 daqiqada cron chaqiradi; baza vaqti kelgan guruhlarni qaytaradi
+  const chats: number[] = await rpc("quiz_due_chats", {});
   for (const c of chats) {
     try {
       await sendQuestion(c);
@@ -115,8 +116,12 @@ async function postToAllChats() {
 }
 
 async function isAdmin(msg: Any): Promise<boolean> {
-  if (msg.chat.type === "private" || ADMIN_IDS.includes(msg.from.id)) return true;
-  const r = await tg("getChatMember", { chat_id: msg.chat.id, user_id: msg.from.id });
+  return await isAdminIn(msg.chat, msg.from.id);
+}
+
+async function isAdminIn(chat: Any, userId: number): Promise<boolean> {
+  if (chat.type === "private" || ADMIN_IDS.includes(userId)) return true;
+  const r = await tg("getChatMember", { chat_id: chat.id, user_id: userId });
   return r.ok && ["administrator", "creator"].includes(r.result.status);
 }
 
@@ -126,6 +131,8 @@ const HELP =
   "natija faqat sizga ko'rinadi, to'g'ri javob uchun +1 ball.\n\n" +
   "<b>Hamma uchun:</b>\n/reyting - eng ko'p ball to'plaganlar\n/ballim - mening ballim\n\n" +
   "<b>Guruh adminlari uchun:</b>\n" +
+  "/sozlamalar - savollar soni, vaqti va kunlarini tugmalar bilan sozlash\n" +
+  "/hafta - haftaning top-3 ishtirokchisini guruhga yuborish\n" +
   "/yoqish - shu guruhga avtomatik savol yuborishni yoqish\n" +
   "/ochirish - avtomatik savollarni to'xtatish\n" +
   "/savol - hozir bitta savol yuborish";
@@ -135,7 +142,7 @@ async function onCommand(msg: Any) {
   const chatId = msg.chat.id;
   const reply = (text: string) =>
     tg("sendMessage", { chat_id: chatId, text, parse_mode: "HTML" });
-  const adminOnly = ["/yoqish", "/ochirish", "/savol"];
+  const adminOnly = ["/yoqish", "/ochirish", "/savol", "/sozlamalar", "/hafta"];
   if (adminOnly.includes(cmd) && !(await isAdmin(msg))) {
     await reply("Bu buyruq faqat guruh adminlari uchun.");
     return;
@@ -176,6 +183,15 @@ async function onCommand(msg: Any) {
       await reply(`${esc(displayName(msg.from))}: ${s.ok} ball (${s.total} ta savoldan ${s.ok} tasi to'g'ri)`);
       break;
     }
+    case "/sozlamalar": {
+      const st = await rpc("quiz_get_settings", { p_chat: chatId });
+      const v = settingsView("m", st);
+      await tg("sendMessage", { chat_id: chatId, text: v.text, parse_mode: "HTML", reply_markup: v.kb });
+      break;
+    }
+    case "/hafta":
+      await sendWeekTop(chatId);
+      break;
     case "/chatid":
       await reply(`Chat ID: <code>${chatId}</code>`);
       break;
@@ -183,6 +199,7 @@ async function onCommand(msg: Any) {
 }
 
 async function onAnswer(cq: Any) {
+  if (String(cq.data ?? "").startsWith("s:")) return await onSettings(cq);
   const m = /^a:(\d+):(\d+)$/.exec(cq.data ?? "");
   if (!m) {
     await tg("answerCallbackQuery", { callback_query_id: cq.id });
@@ -221,6 +238,154 @@ async function onAnswer(cq: Any) {
   }
 }
 
+
+// ---------------------------------------------------------------- sozlamalar
+const DAY_NAMES = ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"]; // 1 = dushanba
+const TZ_NAMES: Record<string, string> = {
+  "Europe/Moscow": "Moskva",
+  "Asia/Tashkent": "Toshkent",
+};
+const PRESETS: Record<number, string[]> = {
+  1: ["09:00"],
+  2: ["09:00", "21:00"],
+  3: ["09:00", "15:00", "21:00"],
+  4: ["09:00", "13:00", "18:00", "21:00"],
+  5: ["08:00", "11:00", "14:00", "17:00", "20:00"],
+  6: ["08:00", "10:00", "12:00", "15:00", "18:00", "21:00"],
+};
+const HOURS = Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, "0") + ":00"); // 06..23
+
+type Btn = { text: string; callback_data: string };
+const b = (text: string, data: string): Btn => ({ text, callback_data: `s:${data}` });
+
+function settingsView(view: string, st: Any): { text: string; kb: { inline_keyboard: Btn[][] } } {
+  const times: string[] = st.times ?? [];
+  const days: number[] = st.days ?? [];
+  const tzName = TZ_NAMES[st.tz] ?? st.tz;
+  const daysText = days.length === 7 ? "har kuni" : days.map((d) => DAY_NAMES[d - 1]).join(", ");
+  const summary =
+    `Holat: ${st.active ? "✅ yoqiq" : "⏸ to'xtatilgan"}\n` +
+    `Kuniga: <b>${times.length} ta savol</b>\n` +
+    `Vaqtlar: ${times.join(", ")} (${esc(tzName)} vaqti)\n` +
+    `Kunlar: ${daysText}`;
+
+  if (view === "t") {
+    const rows: Btn[][] = [Object.keys(PRESETS).map((n) => b(`${n}`, `n:${n}`))];
+    for (let i = 0; i < HOURS.length; i += 6) {
+      rows.push(HOURS.slice(i, i + 6).map((h) =>
+        b(`${times.includes(h) ? "✅" : ""}${h.slice(0, 2)}`, `h:${h.slice(0, 2)}`)
+      ));
+    }
+    rows.push([b("⬅️ Orqaga", "m")]);
+    return {
+      text: "🕐 <b>Savollar soni va vaqti</b>\n\n" + summary +
+        "\n\nYuqori qatorda kuniga nechta savol bo'lishini tanlang (vaqtlar avtomatik qo'yiladi) " +
+        "yoki pastda soatlarni o'zingiz belgilang: ✅ belgili soatda savol chiqadi.",
+      kb: { inline_keyboard: rows },
+    };
+  }
+  if (view === "d") {
+    const row1 = DAY_NAMES.slice(0, 4).map((n, i) => b(`${days.includes(i + 1) ? "✅" : ""}${n}`, `d:${i + 1}`));
+    const row2 = DAY_NAMES.slice(4).map((n, i) => b(`${days.includes(i + 5) ? "✅" : ""}${n}`, `d:${i + 5}`));
+    return {
+      text: "📅 <b>Qaysi kunlari savol chiqsin?</b>\n\n" + summary + "\n\n✅ belgili kunlarda savol chiqadi.",
+      kb: { inline_keyboard: [row1, row2, [b("Har kuni", "d:all")], [b("⬅️ Orqaga", "m")]] },
+    };
+  }
+  return {
+    text: "⚙️ <b>Bot sozlamalari</b>\n\n" + summary,
+    kb: {
+      inline_keyboard: [
+        [b("🕐 Soni va vaqti", "t"), b("📅 Kunlar", "d")],
+        [b(`🌍 Vaqt: ${tzName} (almashtirish)`, "tz")],
+        [st.active ? b("⏸ Avtomatik savollarni to'xtatish", "off") : b("▶️ Avtomatik savollarni yoqish", "on")],
+        [b("❓ Hozir savol yuborish", "q")],
+        [b("🏆 Haftalik top-3 ni guruhga yuborish", "top")],
+        [b("✖️ Yopish", "x")],
+      ],
+    },
+  };
+}
+
+async function sendWeekTop(chatId: number) {
+  const rows: Any[] = await rpc("quiz_week_top", { p_chat: chatId, p_limit: 3 });
+  if (!rows.length) {
+    await tg("sendMessage", { chat_id: chatId, text: "Bu hafta hali hech kim to'g'ri javob bermadi." });
+    return;
+  }
+  const medals = ["🥇", "🥈", "🥉"];
+  const lines = ["🏆 <b>Haftaning eng yaxshi 3 ishtirokchisi</b>", ""];
+  rows.forEach((r, i) =>
+    lines.push(`${medals[i]} <b>${esc(r.name)}</b> - ${r.ok} ta to'g'ri javob (${r.total} ta savoldan)`)
+  );
+  lines.push("", "Barakalla! Alloh ilmingizni ziyoda qilsin 🤲");
+  await tg("sendMessage", { chat_id: chatId, text: lines.join("\n"), parse_mode: "HTML" });
+}
+
+async function onSettings(cq: Any) {
+  const msg = cq.message;
+  if (!msg) return await tg("answerCallbackQuery", { callback_query_id: cq.id });
+  const chatId = msg.chat.id;
+  if (!(await isAdminIn(msg.chat, cq.from.id))) {
+    return await tg("answerCallbackQuery", {
+      callback_query_id: cq.id, text: "Sozlamalarni faqat guruh adminlari o'zgartira oladi.", show_alert: true,
+    });
+  }
+  const [, action, arg] = String(cq.data).split(":");
+  let st = await rpc("quiz_get_settings", { p_chat: chatId });
+  let view = "m";
+  let note = "";
+  const save = (ch: { times?: string[]; days?: number[]; tz?: string; active?: boolean }) =>
+    rpc("quiz_update_settings", {
+      p_chat: chatId, p_times: ch.times ?? null, p_days: ch.days ?? null,
+      p_tz: ch.tz ?? null, p_active: ch.active ?? null,
+    });
+
+  if (action === "m" || action === "t" || (action === "d" && !arg)) {
+    view = action;
+  } else if (action === "n") {
+    st = await save({ times: PRESETS[Number(arg)] });
+    view = "t";
+    note = `Kuniga ${arg} ta savol`;
+  } else if (action === "h") {
+    const h = `${arg}:00`;
+    const times: string[] = st.times.includes(h) ? st.times.filter((t: string) => t !== h) : [...st.times, h];
+    view = "t";
+    if (!times.length) note = "Kamida bitta vaqt qolishi kerak";
+    else st = await save({ times });
+  } else if (action === "d") {
+    view = "d";
+    if (arg === "all") st = await save({ days: [1, 2, 3, 4, 5, 6, 7] });
+    else {
+      const d = Number(arg);
+      const days: number[] = st.days.includes(d) ? st.days.filter((x: number) => x !== d) : [...st.days, d];
+      if (!days.length) note = "Kamida bitta kun qolishi kerak";
+      else st = await save({ days });
+    }
+  }
+  if (action === "tz") st = await save({ tz: st.tz === "Asia/Tashkent" ? "Europe/Moscow" : "Asia/Tashkent" });
+  if (action === "on" || action === "off") st = await save({ active: action === "on" });
+  if (action === "x") {
+    await tg("answerCallbackQuery", { callback_query_id: cq.id });
+    await tg("deleteMessage", { chat_id: chatId, message_id: msg.message_id });
+    return;
+  }
+  if (action === "top") {
+    await sendWeekTop(chatId);
+    note = "Top-3 guruhga yuborildi";
+  }
+  if (action === "q") {
+    await sendQuestion(chatId);
+    note = "Savol yuborildi";
+  }
+
+  await tg("answerCallbackQuery", { callback_query_id: cq.id, text: note || undefined });
+  const v = settingsView(view, st);
+  await tg("editMessageText", {
+    chat_id: chatId, message_id: msg.message_id, text: v.text, parse_mode: "HTML", reply_markup: v.kb,
+  });
+}
+
 // --------------------------------------------------------------------- entry
 export async function handle(req: Request): Promise<Response> {
   if (req.method !== "POST") return new Response("quiz-bot ishlayapti", { status: 200 });
@@ -230,7 +395,7 @@ export async function handle(req: Request): Promise<Response> {
   const update = await req.json().catch(() => ({}));
   try {
     if (update.cron) {
-      const n = await postToAllChats();
+      const n = await postToDueChats();
       return new Response(`savol yuborildi: ${n} ta guruh`);
     }
     if (update.callback_query) await onAnswer(update.callback_query);

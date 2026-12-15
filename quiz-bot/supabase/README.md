@@ -51,12 +51,29 @@ Ekranda `"Webhook was set"` chiqsa, tayyor. Tekshirish uchun: `https://api.teleg
 1. **SQL Editor** → **New query**.
 2. [`cron.sql`](cron.sql) matnini qo'ying, ichidagi `LOYIHA_ID` va `MAXFIY_SOZ` ni almashtiring → **Run**.
 
-Standart vaqt: Moskva vaqti bilan 09:00, 13:00, 18:00, 21:00. O'zgartirish uchun `cron.sql` dagi `'0 6,10,15,18 * * *'` qatorini o'zgartirib qayta Run qiling (soatlar UTC da: Moskva − 3).
+Cron har 5 daqiqada botni uyg'otadi, bot esa guruh sozlamalariga qarab savol yuboradi.
+Standart: har kuni Moskva vaqti bilan 09:00, 13:00, 18:00, 21:00. Buni guruhda `/sozlamalar` bilan o'zgartirasiz.
 
 ## 7. Guruhga ulash
 1. Botni guruhga qo'shing.
 2. Guruhda admin sifatida `/yoqish` yozing.
 3. Sinash uchun `/savol` yozing.
+
+## Sozlamalar tugmalari (`/sozlamalar`)
+Guruhda admin `/sozlamalar` yozsa, tugmali menyu chiqadi:
+- **🕐 Soni va vaqti** — kuniga nechta savol (1–6) yoki qaysi soatlarda (06:00–23:00) chiqishini belgilash
+- **📅 Kunlar** — haftaning qaysi kunlari savol chiqishi
+- **🌍 Vaqt** — Moskva yoki Toshkent vaqti
+- **⏸ / ▶️** — avtomatik savollarni to'xtatish yoki yoqish
+- **❓ Hozir savol yuborish**
+- **🏆 Haftalik top-3 ni guruhga yuborish** — oxirgi 7 kunda eng ko'p to'g'ri javob bergan 3 kishi (buni `/hafta` buyrug'i ham qiladi)
+
+Tugmalarni faqat guruh adminlari bosa oladi.
+
+## Yangilash (eski versiyadan)
+1. SQL Editor'da yangi `setup.sql` ni to'liq Run qiling (eski ma'lumotlar o'chmaydi).
+2. Edge Function `quiz-bot` kodini yangi `index.ts` bilan almashtirib, Deploy qiling.
+3. SQL Editor'da yangi `cron.sql` ni Run qiling (har 5 daqiqa).
 
 ## Savollarni o'zgartirish
 **Table Editor → questions** jadvalida:

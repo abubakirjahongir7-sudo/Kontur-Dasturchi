@@ -4,8 +4,8 @@
 --      MAXFIY_SOZ     -> Secrets ga yozgan WEBHOOK_SECRET qiymati
 -- 2) SQL Editor ga qo'yib "Run" bosing.
 --
--- Vaqt UTC da yoziladi. Moskva = UTC+3, Toshkent = UTC+5.
--- '0 6,10,15,18 * * *' = Moskva vaqti bilan 09:00, 13:00, 18:00, 21:00.
+-- Cron har 5 daqiqada botni chaqiradi. Savol qaysi soatda, qaysi kunlari chiqishini
+-- guruhda /sozlamalar tugmalari bilan o'zgartirasiz (bu faylni qayta o'zgartirish shart emas).
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
@@ -15,7 +15,7 @@ where exists (select 1 from cron.job where jobname = 'quiz-bot-savol');
 
 select cron.schedule(
   'quiz-bot-savol',
-  '0 6,10,15,18 * * *',
+  '*/5 * * * *',
   $$
   select net.http_post(
     url     := 'https://LOYIHA_ID.supabase.co/functions/v1/quiz-bot',

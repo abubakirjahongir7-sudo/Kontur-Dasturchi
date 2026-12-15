@@ -1,4 +1,4 @@
-"""schema.sql + questions.json -> setup.sql (Supabase SQL Editor uchun bitta fayl).
+"""schema.sql + settings.sql + questions.json -> setup.sql (Supabase SQL Editor uchun bitta fayl).
 
 Ishga tushirish: python make_setup.py
 """
@@ -30,5 +30,6 @@ seed = (
     "select setval(pg_get_serial_sequence('public.questions', 'id'), (select max(id) from public.questions));\n"
 )
 
-(here / "setup.sql").write_text((here / "schema.sql").read_text(encoding="utf-8") + seed, encoding="utf-8")
+(here / "setup.sql").write_text((here / "schema.sql").read_text(encoding="utf-8")
+    + "\n" + (here / "settings.sql").read_text(encoding="utf-8") + seed, encoding="utf-8")
 print(f"setup.sql yozildi: {len(questions)} ta savol")

@@ -103,7 +103,7 @@ begin
     from unnest(coalesce(v_order, '{}')) x;
 
   -- 2) navbatdagi savol (aralash tartibda, takrorlanmasdan)
-  insert into public.quiz_chats (chat_id) values (p_chat) on conflict do nothing;
+  insert into public.quiz_chats (chat_id, active) values (p_chat, false) on conflict do nothing;
   select queue into v_queue from public.quiz_chats where chat_id = p_chat for update;
   loop
     if coalesce(array_length(v_queue, 1), 0) = 0 then

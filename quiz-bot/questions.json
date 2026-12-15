@@ -1,0 +1,758 @@
+[
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Islomning nechta rukni (asosi) bor?",
+    "variantlar": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "togri": 0,
+    "izoh": "Kalimai shahodat, namoz, zakot, ro'za va haj."
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Imonning nechta rukni bor?",
+    "variantlar": [
+      "6",
+      "5",
+      "7",
+      "4"
+    ],
+    "togri": 0,
+    "izoh": "Allohga, farishtalarga, kitoblarga, payg'ambarlarga, oxirat kuniga va qadarga imon."
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Bir kecha-kunduzda necha vaqt farz namoz o'qiladi?",
+    "variantlar": [
+      "5",
+      "3",
+      "4",
+      "6"
+    ],
+    "togri": 0,
+    "izoh": "Bomdod, peshin, asr, shom va xufton."
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Bomdod namozining farzi necha rakat?",
+    "variantlar": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Shom namozining farzi necha rakat?",
+    "variantlar": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Peshin namozining farzi necha rakat?",
+    "variantlar": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qur'oni Karimda nechta sura bor?",
+    "variantlar": [
+      "114",
+      "110",
+      "120",
+      "99"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qur'oni Karim necha pora (juz)ga bo'lingan?",
+    "variantlar": [
+      "30",
+      "40",
+      "25",
+      "60"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qur'onning birinchi surasi qaysi?",
+    "variantlar": [
+      "Fotiha",
+      "Baqara",
+      "Ixlos",
+      "Nos"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qur'onning eng uzun surasi qaysi?",
+    "variantlar": [
+      "Baqara",
+      "Oli Imron",
+      "Niso",
+      "Yosin"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qur'onning eng qisqa surasi qaysi?",
+    "variantlar": [
+      "Kavsar",
+      "Ixlos",
+      "Asr",
+      "Nasr"
+    ],
+    "togri": 0,
+    "izoh": "Kavsar surasi 3 oyatdan iborat."
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qaysi sura \"Bismillahir rohmanir rohiym\" bilan boshlanmaydi?",
+    "variantlar": [
+      "Tavba",
+      "Fotiha",
+      "Mulk",
+      "Yosin"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qur'onda nomi zikr qilingan yagona ayol kim?",
+    "variantlar": [
+      "Maryam",
+      "Xadicha",
+      "Oisha",
+      "Fotima"
+    ],
+    "togri": 0,
+    "izoh": "Maryam surasi ham uning nomi bilan atalgan."
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Ramazon hijriy taqvimning nechanchi oyi?",
+    "variantlar": [
+      "9-oy",
+      "7-oy",
+      "10-oy",
+      "12-oy"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Haj qaysi hijriy oyda ado etiladi?",
+    "variantlar": [
+      "Zulhijja",
+      "Ramazon",
+      "Shavvol",
+      "Muharram"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Hijriy yil hisobi qaysi voqeadan boshlanadi?",
+    "variantlar": [
+      "Makkadan Madinaga hijrat",
+      "Payg'ambarimiz tug'ilishi",
+      "Birinchi vahiy",
+      "Makka fathi"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Zakot nisobga yetgan moldan qancha miqdorda beriladi?",
+    "variantlar": [
+      "2,5% (qirqdan bir)",
+      "10%",
+      "5%",
+      "1%"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Juma namozi haftaning qaysi kuni o'qiladi?",
+    "variantlar": [
+      "Juma",
+      "Payshanba",
+      "Shanba",
+      "Yakshanba"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz Muhammad (s.a.v.) qaysi shaharda tug'ilganlar?",
+    "variantlar": [
+      "Makka",
+      "Madina",
+      "Quddus",
+      "Toif"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.) qaysi shaharga hijrat qilganlar?",
+    "variantlar": [
+      "Madina",
+      "Toif",
+      "Quddus",
+      "Damashq"
+    ],
+    "togri": 0,
+    "izoh": "Madinaning avvalgi nomi Yasrib edi."
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.)ning onalari kim?",
+    "variantlar": [
+      "Omina",
+      "Halima",
+      "Xadicha",
+      "Fotima"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.)ning otalari kim?",
+    "variantlar": [
+      "Abdulloh",
+      "Abdulmuttalib",
+      "Abu Tolib",
+      "Hamza"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.)ga birinchi vahiy qayerda nozil bo'lgan?",
+    "variantlar": [
+      "Hiro g'orida",
+      "Savr g'orida",
+      "Ka'bada",
+      "Uhud tog'ida"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Birinchi nozil bo'lgan oyat qaysi so'z bilan boshlanadi?",
+    "variantlar": [
+      "Iqro' (O'qi)",
+      "Alhamdu",
+      "Qul",
+      "Yaa ayyuhallaziyna"
+    ],
+    "togri": 0,
+    "izoh": "Alaq surasining birinchi oyati."
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.)ga payg'ambarlik necha yoshlarida kelgan?",
+    "variantlar": [
+      "40 yosh",
+      "25 yosh",
+      "33 yosh",
+      "50 yosh"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.) necha yoshlarida vafot etganlar?",
+    "variantlar": [
+      "63 yosh",
+      "60 yosh",
+      "70 yosh",
+      "53 yosh"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.)ning birinchi ayollari kim?",
+    "variantlar": [
+      "Xadicha",
+      "Oisha",
+      "Hafsa",
+      "Zaynab"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Vahiy keltirgan farishta kim?",
+    "variantlar": [
+      "Jabroil",
+      "Mikoil",
+      "Isrofil",
+      "Azroil"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "Birinchi xalifa kim bo'lgan?",
+    "variantlar": [
+      "Abu Bakr Siddiq",
+      "Umar ibn Xattob",
+      "Usmon ibn Affon",
+      "Ali ibn Abu Tolib"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "Ikkinchi xalifa kim bo'lgan?",
+    "variantlar": [
+      "Umar ibn Xattob",
+      "Abu Bakr Siddiq",
+      "Usmon ibn Affon",
+      "Ali ibn Abu Tolib"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Payg'ambarlar va ulamolar",
+    "savol": "Birinchi inson va birinchi payg'ambar kim?",
+    "variantlar": [
+      "Odam (a.s.)",
+      "Nuh (a.s.)",
+      "Ibrohim (a.s.)",
+      "Idris (a.s.)"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Payg'ambarlar va ulamolar",
+    "savol": "Kema qurib, to'fondan qutulgan payg'ambar kim?",
+    "variantlar": [
+      "Nuh (a.s.)",
+      "Muso (a.s.)",
+      "Yunus (a.s.)",
+      "Hud (a.s.)"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Payg'ambarlar va ulamolar",
+    "savol": "Baliq qornida qolgan payg'ambar kim?",
+    "variantlar": [
+      "Yunus (a.s.)",
+      "Yusuf (a.s.)",
+      "Ayyub (a.s.)",
+      "Zakariyo (a.s.)"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Ka'ba qaysi shaharda joylashgan?",
+    "variantlar": [
+      "Makka",
+      "Madina",
+      "Quddus",
+      "Jidda"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Hanafiy mazhabida tahoratning nechta farzi bor?",
+    "variantlar": [
+      "4",
+      "3",
+      "6",
+      "7"
+    ],
+    "togri": 0,
+    "izoh": "Yuzni yuvish, qo'llarni tirsak bilan yuvish, boshning to'rtdan biriga mash tortish, oyoqlarni to'piq bilan yuvish."
+  },
+  {
+    "mavzu": "Payg'ambarlar va ulamolar",
+    "savol": "Imom Buxoriy qayerda dafn etilgan?",
+    "variantlar": [
+      "Samarqand yaqinidagi Hartang qishlog'ida",
+      "Buxoroda",
+      "Makkada",
+      "Bag'dodda"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Asr namozining farzi necha rakat?",
+    "variantlar": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Xufton namozining farzi necha rakat?",
+    "variantlar": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Hanafiy mazhabida namozning tashqi farzlari (shartlari) nechta?",
+    "variantlar": [
+      "6",
+      "4",
+      "5",
+      "7"
+    ],
+    "togri": 0,
+    "izoh": "Hadasdan poklik, najosatdan poklik, avratni yopish, qiblaga yuzlanish, vaqt va niyat."
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Hanafiy mazhabida namozning ichki farzlari (ruknlari) nechta?",
+    "variantlar": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "togri": 0,
+    "izoh": "Takbiri tahrima, qiyom, qiroat, ruku', sajda va qa'dai oxir."
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Namozni boshlaydigan birinchi \"Allohu akbar\" nima deb ataladi?",
+    "variantlar": [
+      "Takbiri tahrima",
+      "Iqomat",
+      "Tashahhud",
+      "Qunut"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Hanafiy mazhabida vitr namozining hukmi qanday?",
+    "variantlar": [
+      "Vojib",
+      "Farz",
+      "Sunnat",
+      "Mustahab"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Hanafiy mazhabida vitr namozi necha rakat?",
+    "variantlar": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Namoz",
+    "savol": "Besh vaqt namoz qaysi voqea paytida farz qilingan?",
+    "variantlar": [
+      "Me'roj kechasi",
+      "Badr jangida",
+      "Hijrat paytida",
+      "Makka fathida"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Hanafiy mazhabida g'uslning nechta farzi bor?",
+    "variantlar": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "togri": 0,
+    "izoh": "Og'izni chayish, burunga suv olish va butun badanni yuvish."
+  },
+  {
+    "mavzu": "Fiqh va aqida",
+    "savol": "Hanafiy mazhabining asoschisi kim?",
+    "variantlar": [
+      "Imom Abu Hanifa",
+      "Imom Shofe'iy",
+      "Imom Molik",
+      "Imom Ahmad"
+    ],
+    "togri": 0,
+    "izoh": "Ismi Nu'mon ibn Sobit."
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Oyatul Kursi qaysi surada joylashgan?",
+    "variantlar": [
+      "Baqara",
+      "Oli Imron",
+      "Yosin",
+      "Mulk"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Qur'on",
+    "savol": "Qaysi sura Qur'onning uchdan biriga teng deyilgan?",
+    "variantlar": [
+      "Ixlos",
+      "Fotiha",
+      "Kavsar",
+      "Nos"
+    ],
+    "togri": 0,
+    "izoh": "Imom Buxoriy rivoyat qilgan hadisda kelgan."
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.) qaysi qabiladan bo'lganlar?",
+    "variantlar": [
+      "Quraysh",
+      "Avs",
+      "Xazraj",
+      "Saqif"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.) qaysi yili tug'ilganlar?",
+    "variantlar": [
+      "Fil yili",
+      "Hijrat yili",
+      "Badr yili",
+      "Xandaq yili"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimizni (s.a.v.) yoshliklarida emizgan enagalari kim?",
+    "variantlar": [
+      "Halima Sa'diya",
+      "Omina",
+      "Xadicha",
+      "Ummu Salama"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Hijrat yo'lida Payg'ambarimiz (s.a.v.) qaysi g'orda yashiringanlar?",
+    "variantlar": [
+      "Savr g'ori",
+      "Hiro g'ori",
+      "Uhud g'ori",
+      "Nur g'ori"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Badr jangi hijratning nechanchi yilida bo'lgan?",
+    "variantlar": [
+      "2-yil",
+      "1-yil",
+      "5-yil",
+      "8-yil"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Siyrat",
+    "savol": "Payg'ambarimiz (s.a.v.) qayerda dafn etilganlar?",
+    "variantlar": [
+      "Madinada, Masjidi Nabaviyda",
+      "Makkada",
+      "Quddusda",
+      "Toifda"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "Hijrat yo'lida Payg'ambarimiz (s.a.v.)ga kim hamroh bo'lgan?",
+    "variantlar": [
+      "Abu Bakr Siddiq",
+      "Umar ibn Xattob",
+      "Ali ibn Abu Tolib",
+      "Bilol ibn Raboh"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "Uchinchi xalifa kim bo'lgan?",
+    "variantlar": [
+      "Usmon ibn Affon",
+      "Ali ibn Abu Tolib",
+      "Umar ibn Xattob",
+      "Abu Bakr Siddiq"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "To'rtinchi xalifa kim bo'lgan?",
+    "variantlar": [
+      "Ali ibn Abu Tolib",
+      "Usmon ibn Affon",
+      "Umar ibn Xattob",
+      "Muoviya"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "Islomdagi birinchi muazzin kim?",
+    "variantlar": [
+      "Bilol ibn Raboh",
+      "Salmon Forsiy",
+      "Ammor ibn Yosir",
+      "Abu Hurayra"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "\"Zun-nurayn\" (ikki nur sohibi) laqabli sahoba kim?",
+    "variantlar": [
+      "Usmon ibn Affon",
+      "Ali ibn Abu Tolib",
+      "Abu Bakr Siddiq",
+      "Umar ibn Xattob"
+    ],
+    "togri": 0,
+    "izoh": "Payg'ambarimizning ikki qizlariga uylangani uchun shunday atalgan."
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "\"Foruq\" laqabli sahoba kim?",
+    "variantlar": [
+      "Umar ibn Xattob",
+      "Abu Bakr Siddiq",
+      "Usmon ibn Affon",
+      "Xolid ibn Valid"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "\"Allohning sheri\" deb atalgan, Payg'ambarimizning amakilari kim?",
+    "variantlar": [
+      "Hamza",
+      "Abbos",
+      "Abu Tolib",
+      "Abu Lahab"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "Ali (r.a.)ning ayollari, Payg'ambarimizning qizlari kim?",
+    "variantlar": [
+      "Fotima",
+      "Zaynab",
+      "Ruqayya",
+      "Ummu Kulsum"
+    ],
+    "togri": 0,
+    "izoh": ""
+  },
+  {
+    "mavzu": "Sahobalar",
+    "savol": "\"Allohning qilichi\" laqabli sarkarda sahoba kim?",
+    "variantlar": [
+      "Xolid ibn Valid",
+      "Hamza",
+      "Ali ibn Abu Tolib",
+      "Sa'd ibn Abu Vaqqos"
+    ],
+    "togri": 0,
+    "izoh": ""
+  }
+]

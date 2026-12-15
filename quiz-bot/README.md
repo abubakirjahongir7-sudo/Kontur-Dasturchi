@@ -9,6 +9,8 @@ bot faqat o'sha odamga "✅ To'g'ri" yoki "❌ Noto'g'ri" deb ko'rsatadi va ball
 - Yangi savol chiqqanda oldingisi yopiladi va to'g'ri javob, izoh, nechta odam topgani ko'rsatiladi.
 - Ballar SQLite bazada saqlanadi (`/data/quiz.db`).
 
+> 💡 **Bepul, kartasiz variant:** botni Supabase'ga qo'yish yo'riqnomasi [supabase/README.md](supabase/README.md) da.
+
 ## Buyruqlar
 
 | Buyruq | Kim uchun | Nima qiladi |

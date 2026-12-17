@@ -49,6 +49,18 @@ create table if not exists public.quiz_users (
   primary key (chat_id, user_id)
 );
 
+-- Yangi Supabase loyihalarida service_role ga jadval huquqlari avtomatik berilmaydi
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant usage on schema public to service_role;
+    grant select, insert, update, delete on
+      public.questions, public.quiz_chats, public.quiz_posts, public.quiz_answers, public.quiz_users
+      to service_role;
+    grant usage, select on sequence public.questions_id_seq, public.quiz_posts_id_seq to service_role;
+  end if;
+end $$;
+
 -- Faqat bot (service role) kira oladi: RLS yoqiq, ochiq ruxsat yo'q
 alter table public.questions    enable row level security;
 alter table public.quiz_chats   enable row level security;

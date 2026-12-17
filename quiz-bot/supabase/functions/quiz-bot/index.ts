@@ -441,6 +441,9 @@ export async function handle(req: Request): Promise<Response> {
       const n = await postToDueChats();
       return new Response(`savol yuborildi: ${n} ta guruh`);
     }
+    // Bot ishlamay turgan paytdagi eski buyruqlarni (10 daqiqadan eski) bajarmaymiz
+    const msgDate = update.message?.date;
+    if (msgDate && Date.now() / 1000 - msgDate > 600) return new Response("ok (eski xabar)");
     if (update.callback_query) await onAnswer(update.callback_query);
     else if (update.message?.text?.startsWith("/")) await onCommand(update.message);
   } catch (e) {

@@ -1,0 +1,7 @@
+# Supabase CLI sozlamasi (GitHub Actions avtomatik deploy uchun)
+project_id = "pjsotuwtrbmwcskebzge"
+
+[functions.quiz-bot]
+# Telegram JWT yubormaydi: tekshiruv doim o'chiq bo'lishi kerak.
+# Bot o'zi WEBHOOK_SECRET bilan himoyalangan.
+verify_jwt = false

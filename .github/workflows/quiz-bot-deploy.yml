@@ -1,0 +1,49 @@
+name: Quiz bot deploy (Supabase)
+
+# quiz-bot/supabase dagi o'zgarishlar asosiy branch'ga tushganda botni avtomatik yangilaydi.
+# Kerakli GitHub secret: SUPABASE_ACCESS_TOKEN (supabase.com -> Account -> Access Tokens).
+on:
+  push:
+    branches: [claude/inspiring-ptolemy-4wc6sa]
+    paths: ["quiz-bot/supabase/**", ".github/workflows/quiz-bot-deploy.yml"]
+  workflow_dispatch:
+
+env:
+  PROJECT_REF: pjsotuwtrbmwcskebzge
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Token borligini tekshirish
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::error::GitHub Secrets ga SUPABASE_ACCESS_TOKEN qo'shilmagan"
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Bazani yangilash (setup.sql, qayta ishga tushirsa xavfsiz)
+        run: |
+          jq -Rs '{query: .}' quiz-bot/supabase/setup.sql > /tmp/q.json
+          code=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST \
+            "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            -H "Content-Type: application/json" --data @/tmp/q.json)
+          echo "HTTP $code"; head -c 1000 /tmp/r.json; echo
+          test "$code" -lt 300
+
+      - name: Edge Function deploy (Verify JWT o'chiq)
+        working-directory: quiz-bot
+        run: supabase functions deploy quiz-bot --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --yes
+
+      - name: Bot holatini tekshirish
+        run: |
+          sleep 5
+          curl -s "https://$PROJECT_REF.supabase.co/functions/v1/quiz-bot"
